@@ -95,18 +95,12 @@ const fine=matchMedia("(hover:hover)").matches&&!matchMedia("(prefers-reduced-mo
 if(fine){const d=$("#dot"),tp=$("#tp"),h=$("#h1"),r=$("#ring");let mx=0,my=0,x=0,y=0,pts=[];
 addEventListener("mousemove",e=>{mx=e.clientX;my=e.clientY;const nx=(mx/innerWidth-.5),ny=(my/innerHeight-.5);
 h.style.transform=`translate(${nx*-6}px,${ny*-4}px)`;r.style.transform=`translate(${nx*30}px,${ny*30}px)`;
-const m=e.target.closest("a,button");d.style.width=d.style.height=m?"34px":"14px"});
-(function f(){x+=(mx-x)*.25;y+=(my-y)*.25;d.style.transform=`translate(${x-7}px,${y-7}px)`;pts.push([x,y]);if(pts.length>22)pts.shift();
+const m=e.target.closest("a,button");d.style.width=d.style.height=m?"72px":"46px"});
+(function f(){x+=(mx-x)*.25;y+=(my-y)*.25;d.style.transform=`translate(${x-d.offsetWidth/2}px,${y-d.offsetHeight/2}px)`;pts.push([x,y]);if(pts.length>22)pts.shift();
 tp.setAttribute("d",pts.length>2?"M"+pts.map(p=>p.join(",")).join(" L"):"");requestAnimationFrame(f)})();
 $$(".mag").forEach(b=>{b.onmousemove=e=>{const k=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-k.left-k.width/2)*.25}px,${(e.clientY-k.top-k.height/2)*.35}px)`};b.onmouseleave=()=>b.style.transform=""})}
 
-// ===== loader =====
-(function(){const L=$("#load"),n=$("#ld"),b=$("#lbar i"),t=$("#lt"),rm=matchMedia("(prefers-reduced-motion:reduce)").matches;
-const M=["Sharpening imaginary pencils…","Asking what deserves to exist…","Teaching a lizard to camouflage…","Prototyping a better coffee cup…","Failing fast, learning faster…","Convincing the shoe to behave…","Almost human. Almost."];
-let v=0,done=false;document.body.style.overflow="hidden";
-function end(){if(done)return;done=true;n.firstChild.textContent="100";b.style.width="100%";L.classList.add("done");document.body.style.overflow="";setTimeout(()=>L.remove(),1000)}
-const iv=setInterval(()=>{v=Math.min(100,v+(rm?25:Math.random()*5+1.5));n.firstChild.textContent=String(Math.floor(v)).padStart(3,"0");b.style.width=v+"%";t.textContent=M[Math.min(M.length-1,Math.floor(v/100*M.length))];if(v>=100){clearInterval(iv);setTimeout(end,350)}},60);
-$("#lskip").onclick=end})();
+// (loader removed: the story is the opener now)
 // ===== gallery / uploads (in-session) =====
 const MED={};const seed=k=>{const[i,t]=k.split("-");return(P[i].media||[]).filter(m=>m[0]===t).map(m=>({t:m[1],u:m[2],c:m[3]}))};
 function gal(el){const k=el.dataset.k,a=MED[k]=MED[k]||seed(k);
@@ -160,7 +154,7 @@ const TV=window.TVAK||[],WD=window.WEDDING||{},doms=Object.keys(WD);let dom=doms
 const slot=s=>s.vid?`<video src="${s.vid}" muted loop playsinline autoplay preload="metadata"></video>`:s.img?`<img src="${s.img}" alt="${s.t}" loading="lazy">`:`<span class="e0"><b>+</b>Add photo</span>`;
 $("#work").insertAdjacentHTML("afterend",`<section id="tvak" class="rule"><div class="head"><div><p class="lab">Footwear collection</p><h2 class="big tvh">TVAK</h2></div><p class="lab">Five pairs, designed &amp; made by Anneasa Manna<br>Tap a pair to open it</p></div><div class="tvrow" id="tvrow"></div></section>
 <section id="wedding" class="rule wed"><div class="head"><div><p class="lab">Abstract wedding designs</p><h2 class="big" style="font-size:clamp(44px,8vw,120px)">Wedding<br>Studies</h2></div><p class="lab">Five designs for each of seven domains<br>Tap a tile to open or add</p></div><div class="wtabs" id="wtabs" role="tablist"></div><div class="wgrid" id="wgrid"></div></section>`);
-document.body.insertAdjacentHTML("beforeend",'<div id="cp" role="dialog" aria-modal="true" aria-label="Collection viewer"><div class="cpw"><button id="cpx">CLOSE ✕</button><div class="cpm" id="cpm"></div><div class="cpt" id="cpt"></div></div></div>');
+document.getElementById("folio").insertAdjacentHTML("beforeend",'<div id="cp" role="dialog" aria-modal="true" aria-label="Collection viewer"><div class="cpw"><button id="cpx">CLOSE ✕</button><div class="cpm" id="cpm"></div><div class="cpt" id="cpt"></div></div></div>');
 const off=[0,56,16,72,32];
 function draw(){
 $("#tvrow").innerHTML=TV.map((s,i)=>`<button class="tv" data-set="T" data-i="${i}" style="margin-top:${off[i%5]}px" aria-label="Open ${s.n}"><span class="tvn">0${i+1}</span><div class="tvm">${slot(s)}</div><span class="lab">${s.n}</span><b>${s.t}</b></button>`).join("");

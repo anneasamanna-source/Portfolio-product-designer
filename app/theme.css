@@ -1,0 +1,215 @@
+/* ═════════════════════════════════════════════════════════════════════════
+   THEME — dresses her portfolio in the world of the story.
+   Only presentation lives here. Her data, markup logic and scripts are untouched.
+   Motifs: lal-paar saree border · kantha running stitch · alpona · green-shuttered
+   Kolkata windows (jharokha) · stage-curtain valance · Howrah Bridge.
+   ═════════════════════════════════════════════════════════════════════════ */
+
+.am {
+  --ink: #2a140d; --paper: #f3e6cb; --red: #c63a22; --gray: #7d6150; --line: rgba(42, 20, 13, 0.22);
+  --gold: #c99a3e; --terracotta: #8f3d27; --forest: #233d2b;
+  --display: "Fraunces Variable", "Iowan Old Style", Georgia, serif;
+  --louvre: repeating-linear-gradient(180deg, #386044 0 9px, #244630 9px 12px);
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .2 0 0 0 0 .1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --lotus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='28' viewBox='0 0 64 28' fill='none' stroke='%23c63a22' stroke-width='1.3'%3E%3Cellipse cx='32' cy='14' rx='13' ry='4.2'/%3E%3Cellipse cx='32' cy='14' rx='13' ry='4.2' transform='rotate(45 32 14)'/%3E%3Cellipse cx='32' cy='14' rx='13' ry='4.2' transform='rotate(90 32 14)'/%3E%3Cellipse cx='32' cy='14' rx='13' ry='4.2' transform='rotate(135 32 14)'/%3E%3Ccircle cx='32' cy='14' r='2.4' fill='%23c99a3e' stroke='none'/%3E%3C/svg%3E");
+  background-color: var(--paper);
+  background-image: var(--grain);
+}
+@media (prefers-color-scheme: dark) {
+  .am:not([data-theme="light"]) { --ink: #f3e6cb; --paper: #1f120c; --gray: #b79f86; --line: rgba(243, 230, 203, 0.22); }
+}
+
+/* ── type: warm Fraunces for display, Bengali numerals fall back to Noto Serif Bengali ── */
+.am .big, .am .about, .am .proj h3, .am .flow, .am .eq, .am .chain li, .am #menu a, .am .tvn, .am .cpt h3, .am .arch .r b, .am .pairs b, .am .mono, .am .cover b {
+  font-family: var(--display); font-variation-settings: "SOFT" 100, "WONK" 0, "opsz" 144; letter-spacing: -0.02em;
+}
+.am .big, .am .about { font-weight: 800; line-height: 0.92; }
+.am .proj h3 { font-weight: 800; line-height: 0.95; }
+.am .proj:hover h3 { letter-spacing: 0; }
+.am .lab { font-family: "Space Grotesk", "Noto Serif Bengali", sans-serif; }
+.am .bn { font-family: "Noto Serif Bengali", "Instrument Serif", serif; color: var(--red); font-size: clamp(20px, 2.2vw, 30px); margin: 0 0 10px; font-weight: 700; }
+
+/* ── lal-paar: the red-bordered saree edge under the nav ── */
+.am nav { position: fixed; }
+.am nav::after { content: ""; position: absolute; left: 0; right: 0; bottom: -7px; height: 7px; opacity: 0; transition: opacity 0.3s;
+  background: linear-gradient(var(--red) 0 4px, var(--paper) 4px 5px, var(--gold) 5px 6px, transparent 6px); }
+.am nav.solid::after { opacity: 1; }
+
+/* ── kantha running stitch + alpona lotus instead of plain rules ── */
+.am .rule { border-top: 0; }
+.am .rule::before { content: ""; position: absolute; top: 0; left: clamp(20px, 4vw, 56px); right: clamp(20px, 4vw, 56px); height: 2px;
+  background: repeating-linear-gradient(90deg, var(--red) 0 9px, transparent 9px 15px); }
+.am .rule::after { content: ""; position: absolute; top: -14px; left: 50%; width: 64px; height: 28px; transform: translateX(-50%);
+  background: var(--paper) var(--lotus) center / 64px 28px no-repeat; }
+
+/* ── sections: deep forest research room, vermilion stage-curtain sections ── */
+.am #research { background: var(--forest); color: #f3e6cb; }
+.am #research .lab { color: #b8c7ac; }
+.am .chain { border-left-color: var(--gold); }
+.am .chain li::before { background: var(--gold); }
+.am .chips span { border-color: rgba(243, 230, 203, 0.4); }
+.am #phil, .am #contact { background-color: var(--red); background-image: var(--grain); isolation: isolate; overflow: hidden; padding-top: calc(clamp(80px, 12vw, 160px) + 24px); }
+.am #phil::after, .am #contact::after { content: ""; position: absolute; z-index: -1; width: min(62vw, 760px); aspect-ratio: 1; pointer-events: none; opacity: 0.2;
+  background: url(/art/alpona.svg) center / contain no-repeat; }
+.am #phil::after { right: -14vw; bottom: -18vw; }
+.am #contact::after { left: -16vw; bottom: -22vw; }
+/* valance: the scalloped, gold-fringed top of a stage curtain */
+.am #phil::before, .am #contact::before { content: ""; position: absolute; z-index: 3; left: 0; right: 0; top: 0; height: 32px; pointer-events: none;
+  background:
+    radial-gradient(circle 30px at 50% 0, #7e2112 0 25px, #d9ab4b 25px 29px, transparent 30px) 0 0 / 60px 32px repeat-x,
+    linear-gradient(#7e2112 0 7px, #d9ab4b 7px 10px, transparent 10px) 0 0 / 100% 10px no-repeat; }
+
+/* ── footer: Howrah Bridge over the water ── */
+.am footer { clip-path: none; background: #2a140d; color: #f3e6cb; position: relative; padding-top: calc(80px + clamp(60px, 9vw, 150px)); }
+.am footer::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: clamp(60px, 9vw, 150px); background: url(/art/howrah.svg) center bottom / 100% 100% no-repeat; opacity: 0.85; }
+.am footer small { color: #b79f86; border-top-color: rgba(243, 230, 203, 0.2); }
+.am footer a:hover { color: #e3b65b; }
+
+/* ── overlays take the warm brown instead of olive-black ── */
+.am #lb, .am #pop, .am #cp { background: rgba(31, 18, 12, 0.9); }
+.am #menu { background: #2a140d; color: #f3e6cb; }
+.am .cpm { background: #1b0e08; }
+.am .gal .it img { background: #eadcc0; }
+
+/* ── the book ── */
+.am .book { grid-template-columns: 1fr; }
+@media (min-width: 761px) { .am .book { grid-template-columns: minmax(200px, 270px) 1fr; } }
+@media (max-width: 760px) { .am .bookcover { justify-self: start; max-width: 240px; } }
+.am .bookcover { display: block; justify-self: center; width: 100%; max-width: 270px; border: 2px solid var(--ink); box-shadow: 12px 12px 0 var(--red); transition: transform 0.45s cubic-bezier(0.3, 1.5, 0.5, 1); }
+.am .bookcover:hover, .am .bookcover:focus-visible { transform: rotate(-2.5deg) translateY(-6px); }
+.am .bookcover img { display: block; width: 100%; height: auto; }
+.am .mag.buy { border-color: var(--ink); color: var(--ink); }
+.am .mag.buy:hover { background: var(--ink); color: var(--paper); }
+
+/* ── hero: the portrait lives in a green-shuttered Kolkata window ── */
+.hero { background-color: var(--paper); background-image: var(--grain); }
+.hero.am #hero .big { max-width: 100%; }
+.am .jhk { position: absolute; z-index: -1; right: clamp(20px, 5vw, 84px); top: clamp(76px, 13vh, 130px); width: min(30vw, 380px, 46vh); aspect-ratio: 3 / 4; perspective: 1200px; }
+.am .jhk-view { position: absolute; inset: 0; overflow: hidden; background: var(--terracotta); border: 3px solid var(--gold);
+  border-radius: 50% 50% 6px 6px / 37.5% 37.5% 6px 6px; box-shadow: 0 0 0 7px var(--paper), 0 0 0 9px var(--red), 12px 14px 0 9px rgba(143, 61, 39, 0.22); }
+.am .jhk .portrait { position: absolute; inset: -8%; width: 116%; height: 116%; right: auto; top: auto; z-index: auto; opacity: 1; mix-blend-mode: normal; filter: none; -webkit-mask-image: none; mask-image: none; aspect-ratio: auto; object-fit: cover; object-position: 50% 30%; }
+.am .shut { position: absolute; top: 0; bottom: 0; width: 50.6%; background: var(--louvre); transition: transform 1.9s cubic-bezier(0.65, 0, 0.2, 1) 0.35s;
+  box-shadow: inset 0 0 0 3px #1c2e20, inset 0 0 0 6px rgba(227, 182, 91, 0.55); }
+.am .shut::after { content: ""; position: absolute; top: 50%; width: 9px; height: 9px; border-radius: 50%; background: #e3b65b; box-shadow: 0 0 0 2px #1c2e20; }
+.am .shut.l { left: 0; transform-origin: left center; border-top-left-radius: 100% 37.5%; }
+.am .shut.l::after { right: 10px; }
+.am .shut.r { right: 0; transform-origin: right center; border-top-right-radius: 100% 37.5%; }
+.am .shut.r::after { left: 10px; }
+.hero.open .shut.l { transform: rotateY(-114deg); }
+.hero.open .shut.r { transform: rotateY(114deg); }
+@media (min-width: 900px) { .hero.am #hero .big { max-width: 62%; } }
+@media (max-width: 760px) {
+  .am .jhk { right: auto; left: 50%; margin-left: calc(min(30vw, 17vh) * -0.5); width: min(30vw, 17vh); top: 64px; }
+  .am .jhk-view { box-shadow: 0 0 0 5px var(--paper), 0 0 0 7px var(--red); }
+}
+
+/* ── project cards: each opens like a pair of shuttered windows as it scrolls in ── */
+.am .proj .ph { perspective: 1300px; }
+.am .proj .ph::before, .am .proj .ph::after { content: ""; position: absolute; top: 0; bottom: 0; width: 50.6%; z-index: 3; background: var(--louvre); pointer-events: none;
+  box-shadow: inset 0 0 0 3px #1c2e20, inset 0 0 0 6px rgba(227, 182, 91, 0.55); transition: transform 1.5s cubic-bezier(0.65, 0, 0.2, 1) 0.3s; }
+.am .proj .ph::before { left: 0; transform-origin: left center; }
+.am .proj .ph::after { right: 0; transform-origin: right center; }
+.am .proj.in .ph::before { transform: rotateY(-104deg); }
+.am .proj.in .ph::after { transform: rotateY(104deg); }
+.am .proj .ph:focus-within, .am .proj:focus-visible .ph { outline: 2px solid var(--gold); }
+
+@media (prefers-reduced-motion: reduce) {
+  .am .shut, .am .proj .ph::before, .am .proj .ph::after { display: none; }
+}
+
+@media (max-width: 760px) and (max-height: 720px) {
+  .am .jhk { width: min(24vw, 15vh); margin-left: calc(min(24vw, 15vh) * -0.5); top: 58px; }
+}
+
+/* ═════════ typography pass ═════════ */
+/* crisper, better-spaced display type (heavy + very soft made the capitals blobby) */
+.am .big, .am .about, .am .proj h3, .am .flow, .am .eq, .am .chain li, .am #menu a, .am .tvn, .am .cpt h3, .am .arch .r b, .am .pairs b, .am .mono, .am .cover b {
+  font-variation-settings: "SOFT" 30, "WONK" 0, "opsz" 144; letter-spacing: 0.004em;
+}
+.am .big, .am .about { font-weight: 700; line-height: 0.98; }
+.am .proj h3 { font-weight: 700; line-height: 1; }
+.am .proj:hover h3 { letter-spacing: 0.02em; }
+.am .about { max-width: 14ch; }
+/* the outlined TVAK uses a static font: variable fonts have overlapping contours that a stroke exposes */
+.am .tvh { font-family: "Space Grotesk", sans-serif; font-weight: 700; letter-spacing: -0.04em; line-height: 0.82; font-variation-settings: normal; -webkit-text-stroke: 2px var(--ink); paint-order: stroke fill; }
+/* Bengali numerals: sized and aligned as proper numerals */
+.am .bnn { font-family: "Noto Serif Bengali", serif; font-weight: 700; font-size: 1.45em; line-height: 0; color: var(--red); letter-spacing: 0; vertical-align: -0.08em; }
+/* readable body copy */
+.am .psec p, .am section > p, .am .intro { text-wrap: pretty; }
+.am h1, .am h2, .am h3 { text-wrap: balance; }
+
+/* ═════════ cursor: alpona ═════════ */
+.am #dot { background: none; border-radius: 0; width: 46px; height: 46px; left: 0; top: 0; mix-blend-mode: normal; filter: drop-shadow(0 2px 3px rgba(42, 20, 13, 0.35)); transition: width 0.25s cubic-bezier(0.3, 1.4, 0.5, 1), height 0.25s cubic-bezier(0.3, 1.4, 0.5, 1); }
+.am #dot::before { content: ""; position: absolute; inset: 0; background: url(/art/alpona-cursor.svg) center / contain no-repeat; animation: alpona-spin 18s linear infinite; }
+@keyframes alpona-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .am #dot::before { animation: none; } }
+
+/* ═════════ hero: keep every element in its own lane ═════════ */
+.am .shut { transition-duration: 1.7s; }
+.hero.open .shut.l { transform: rotateY(-100deg); }
+.hero.open .shut.r { transform: rotateY(100deg); }
+@media (min-width: 900px) {
+  .hero.am #hero { padding-right: calc(clamp(20px, 5vw, 84px) + min(30vw, 380px, 46vh) + clamp(48px, 7vw, 100px)); }
+  .hero.am #hero .big { max-width: none; }
+  .hero.am #hero .stk { right: clamp(20px, 5vw, 84px) !important; bottom: 6vh !important; }
+}
+@media (max-width: 899px) { .hero.am #hero .stk { right: 14px !important; top: 74px !important; bottom: auto !important; } }
+
+/* ═════════ notes: wide rotated blocks must not swing into neighbouring text ═════════ */
+.hero.am #hero .note { display: inline-block !important; margin: 20px 0 clamp(8px, 3vh, 36px) !important; transform-origin: left center; transform: rotate(-3deg); max-width: 100%; }
+.am #phil .note { display: inline-block !important; margin-top: 64px !important; transform-origin: left center; transform: rotate(-2deg); }
+
+/* ═════════ recognition board: taped prints, pinned loosely ═════════ */
+.am .recog .recog-tag { font-size: clamp(20px, 2.4vw, 34px); line-height: 1.22; max-width: 30ch; margin-top: 22px; }
+.am .board { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(20px, 3vw, 48px); row-gap: clamp(64px, 8vw, 120px); margin-top: clamp(48px, 7vw, 96px); align-items: start; padding-bottom: 24px; }
+.am .rc { margin: 0; position: relative; --r: 0deg; translate: 0 var(--py, 0px); transition-delay: var(--d, 0s); }
+.am .rc1  { grid-column: 1 / 8;  grid-row: 1; --r: -1.6deg; }
+.am .rc2  { grid-column: 9 / 13; grid-row: 1; --r: 2.2deg;  margin-top: clamp(40px, 8vw, 120px); }
+.am .rc3  { grid-column: 1 / 5;  grid-row: 2; --r: 1.4deg; }
+.am .rc4  { grid-column: 5 / 9;  grid-row: 2; --r: -2.4deg; margin-top: clamp(50px, 8vw, 120px); }
+.am .rc5  { grid-column: 9 / 13; grid-row: 2; --r: 1.8deg;  margin-top: 24px; }
+.am .rc6  { grid-column: 2 / 9;  grid-row: 3; --r: -1deg; }
+.am .rc7  { grid-column: 9 / 13; grid-row: 3; --r: 2deg;    margin-top: clamp(30px, 5vw, 80px); }
+.am .rc8  { grid-column: 1 / 7;  grid-row: 4; --r: 1.6deg;  margin-top: clamp(20px, 3vw, 48px); }
+.am .rc9  { grid-column: 8 / 12; grid-row: 4; --r: -2deg; }
+.am .rc10 { grid-column: 3 / 11; grid-row: 5; --r: 0.8deg; }
+.am .tilt { transform: rotate(var(--r)); transition: transform 0.6s cubic-bezier(0.3, 1.4, 0.5, 1); }
+.am .rc:hover, .am .rc:focus-within { z-index: 6; }
+.am .rc:hover .tilt, .am .rc:focus-within .tilt { transform: rotate(0deg) scale(1.03); }
+.am .pic { display: block; position: relative; width: 100%; padding: clamp(7px, 0.9vw, 12px); background: #fbf3e1; border: 1px solid rgba(143, 61, 39, 0.28); cursor: zoom-in; color: inherit;
+  box-shadow: 0 1px 0 rgba(42, 20, 13, 0.25), 10px 12px 0 rgba(143, 61, 39, 0.17); }
+.am .pic::before { content: ""; position: absolute; z-index: 4; top: -13px; left: 50%; width: 92px; height: 26px; transform: translateX(-50%) rotate(-3deg);
+  background: rgba(227, 182, 91, 0.6); border-left: 2px dashed rgba(143, 61, 39, 0.35); border-right: 2px dashed rgba(143, 61, 39, 0.35); }
+.am .rc:nth-child(even) .pic::before { transform: translateX(-50%) rotate(3deg); }
+.am .pic:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
+.am .rpv { display: block; position: relative; overflow: hidden; perspective: 1300px; }
+.am .rpv img { display: block; width: 100%; height: auto; transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.am .rc:hover .rpv img { transform: scale(1.05); }
+/* the same green window shutters as the project cards: each print is revealed as it scrolls in */
+.am .rpv::before, .am .rpv::after { content: ""; position: absolute; top: 0; bottom: 0; width: 50.6%; z-index: 3; background: var(--louvre); pointer-events: none;
+  box-shadow: inset 0 0 0 3px #1c2e20, inset 0 0 0 6px rgba(227, 182, 91, 0.55); transition: transform 1.5s cubic-bezier(0.65, 0, 0.2, 1) 0.3s; }
+.am .rpv::before { left: 0; transform-origin: left center; }
+.am .rpv::after { right: 0; transform-origin: right center; }
+.am .rc.in .rpv::before { transform: rotateY(-104deg); }
+.am .rc.in .rpv::after { transform: rotateY(104deg); }
+.am .rc figcaption { display: grid; gap: 5px; padding: 16px 6px 0; }
+.am .rc figcaption .bnn { font-size: 1.25em; line-height: 1; color: var(--red); }
+.am .rc figcaption b { font-family: var(--display); font-weight: 700; font-variation-settings: "SOFT" 30, "WONK" 0, "opsz" 144; font-size: clamp(18px, 1.9vw, 26px); line-height: 1.1; letter-spacing: 0.004em; text-wrap: balance; }
+.am .rc figcaption .rm { font-size: 13px; line-height: 1.45; color: var(--gray); text-wrap: pretty; }
+.am .lbfig { display: grid; gap: 14px; justify-items: center; text-align: center; }
+.am .lbfig img { max-height: 78vh; }
+.am .lbfig p { margin: 0; color: #f3e6cb; font-size: 14px; letter-spacing: 0.03em; max-width: 72ch; }
+@media (max-width: 900px) {
+  .am .board { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 56px; }
+  .am .rc { grid-column: auto; grid-row: auto; margin-top: 0; }
+  .am .rc:nth-child(even) { margin-top: 56px; }
+  .am .rc10 { grid-column: 1 / -1; margin-top: 0; }
+}
+@media (max-width: 620px) {
+  .am .board { display: flex; flex-direction: column; gap: 56px; }
+  .am .rc, .am .rc:nth-child(even) { width: min(100%, 440px); margin-top: 0; }
+  .am .rc:nth-child(odd) { align-self: flex-start; }
+  .am .rc:nth-child(even) { align-self: flex-end; }
+  .am .rc10 { width: 100%; align-self: center; }
+}
+@media (prefers-reduced-motion: reduce) { .am .rpv::before, .am .rpv::after { display: none; } .am .rc { translate: none; } }
